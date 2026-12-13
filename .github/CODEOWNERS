@@ -1,0 +1,7 @@
+# Repo owner reviews everything by default.
+# Per-plugin owners can be added as teams/people are granted access.
+* @MNPfleet
+
+# Sensitive infra: WireGuard plugin — owner-only review, no auto-enable.
+paseo-wg/ @MNPfleet
+tunnel-command-center/ @MNPfleet

@@ -1,38 +1,58 @@
 version: 2
+# Grouped updates: one minor+patch PR per plugin per cycle (majors separate).
+# Security updates arrive ungrouped by GitHub and should merge first.
 updates:
   - package-ecosystem: npm
     directory: /tunnel-command-center
-    schedule:
-      interval: weekly
-      day: monday
-    open-pull-requests-limit: 3
+    schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 5
+    labels: ["dependencies"]
+    groups:
+      minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
   - package-ecosystem: npm
     directory: /agent-relay-fleet
-    schedule:
-      interval: weekly
-      day: monday
-    open-pull-requests-limit: 3
+    schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 5
+    labels: ["dependencies"]
+    groups:
+      minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
   - package-ecosystem: npm
     directory: /autonomous-workspace-swarm
-    schedule:
-      interval: weekly
-      day: monday
-    open-pull-requests-limit: 3
+    schedule: { interval: monthly, day: 1 }
+    open-pull-requests-limit: 5
+    labels: ["dependencies"]
+    groups:
+      minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
   - package-ecosystem: npm
     directory: /plugin-ui-framework
-    schedule:
-      interval: weekly
-      day: monday
-    open-pull-requests-limit: 3
+    schedule: { interval: monthly, day: 1 }
+    open-pull-requests-limit: 5
+    labels: ["dependencies"]
+    groups:
+      minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
   - package-ecosystem: npm
     directory: /agentchat-htmlframe
-    schedule:
-      interval: weekly
-      day: monday
-    open-pull-requests-limit: 3
+    schedule: { interval: monthly, day: 1 }
+    open-pull-requests-limit: 5
+    labels: ["dependencies"]
+    groups:
+      minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
   - package-ecosystem: github-actions
     directory: /
-    schedule:
-      interval: weekly
-      day: monday
-    open-pull-requests-limit: 3
+    schedule: { interval: monthly, day: 1 }
+    open-pull-requests-limit: 5
+    labels: ["dependencies"]
+    groups:
+      minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]

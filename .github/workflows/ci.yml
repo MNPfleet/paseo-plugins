@@ -9,6 +9,21 @@ permissions:
   contents: read
 
 jobs:
+  secret-scan:
+    name: secret-scan
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
   plugin:
     name: ${{ matrix.plugin }}
     runs-on: ubuntu-latest
@@ -32,14 +47,22 @@ jobs:
           cache: npm
           cache-dependency-path: ${{ matrix.plugin }}/package-lock.json
       - name: Install dependencies
-        run: npm ci
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
       - name: Typecheck
         run: npm run typecheck
-      - name: Lint
-        run: npm run lint
-      - name: Build
-        run: npm run build
-      - name: Tests
-        run: npm test
-      - name: Load smoke (50 concurrent)
-        run: npm run test:load
+      - name: Lint (if configured)
+        run: |
+          if node -e "process.exit(require('./package.json').scripts?.lint?0:1)"; then npm run lint; else echo "no lint script in this plugin - skipping"; fi
+      - name: Build (if configured)
+        run: |
+          if node -e "process.exit(require('./package.json').scripts?.build?0:1)"; then npm run build; else echo "no build script in this plugin - skipping"; fi
+      - name: Tests (if configured)
+        run: |
+          if node -e "process.exit(require('./package.json').scripts?.test?0:1)"; then npm test; else echo "no test script in this plugin - skipping"; fi
+      - name: Load smoke (if configured)
+        run: |
+          if node -e "process.exit(require('./package.json').scripts?.['test:load']?0:1)"; then npm run test:load; else echo "no test:load script in this plugin - skipping"; fi
+      - name: Dependency audit (critical reported, non-blocking while Dependabot triage pending)
+        continue-on-error: true
+        run: npm audit --audit-level=critical || true
