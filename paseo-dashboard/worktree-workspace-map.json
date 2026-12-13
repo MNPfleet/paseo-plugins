@@ -1,0 +1,898 @@
+{
+  "generatedAt": "2026-09-03T20:04:30+00:00",
+  "summary": {
+    "projects": 12,
+    "workspaces": 24,
+    "worktrees_active": 15,
+    "worktree_dirs_total": 20,
+    "orphan_dirs": 7,
+    "coordinators": 13,
+    "agents_total": 74,
+    "agents_running": 4,
+    "schedules_total": 19,
+    "schedules_active": 18
+  },
+  "projects": [
+    {
+      "projectId": "/run/media/x/2BFD-AF42",
+      "name": "Global",
+      "kind": "git",
+      "path": "/run/media/x/2BFD-AF42"
+    },
+    {
+      "projectId": "/home/x/2BFD-AF42-security",
+      "name": "2BFD-AF42-security",
+      "kind": "git",
+      "path": "/home/x/2BFD-AF42-security"
+    },
+    {
+      "projectId": "/home/x/2BFD-AF42-test",
+      "name": "Test",
+      "kind": "git",
+      "path": "/home/x/2BFD-AF42-test"
+    },
+    {
+      "projectId": "/media/x/data",
+      "name": "Media Company",
+      "kind": "non_git",
+      "path": "/media/x/data"
+    },
+    {
+      "projectId": "/tmp",
+      "name": "tmp",
+      "kind": "non_git",
+      "path": "/tmp"
+    },
+    {
+      "projectId": "/home/x",
+      "name": "x",
+      "kind": "non_git",
+      "path": "/home/x"
+    },
+    {
+      "projectId": "prj_0d17263baf6d92ce",
+      "name": "techware",
+      "kind": "non_git",
+      "path": "/home/x/.paseo/worktrees/2tkzcgnh/cute-pony"
+    },
+    {
+      "projectId": "prj_cf94dbd3330a6051",
+      "name": "company-autopilot",
+      "kind": "git",
+      "path": "/run/media/x/2BFD-AF42/scripts/company-autopilot"
+    },
+    {
+      "projectId": "prj_0a072982d1c67704",
+      "name": "dept-engineering",
+      "kind": "git",
+      "path": "/home/x/.paseo/worktrees/3h9qcdkg/dept-engineering"
+    },
+    {
+      "projectId": "prj_6484da4f75fd206c",
+      "name": "dept-ops-perf-v2-20260902",
+      "kind": "git",
+      "path": "/home/x/.paseo/worktrees/3h9qcdkg/dept-ops-perf-v2-20260902"
+    },
+    {
+      "projectId": "prj_6406a89f3fb6f6b9",
+      "name": "dept-atelier",
+      "kind": "git",
+      "path": "/home/x/.paseo/worktrees/3h9qcdkg/dept-atelier"
+    },
+    {
+      "projectId": "prj_cacff3845453ee2c",
+      "name": "dept-growth",
+      "kind": "git",
+      "path": "/home/x/.paseo/worktrees/3h9qcdkg/dept-growth"
+    }
+  ],
+  "workspaces": [
+    {
+      "workspaceId": "wks_0355e19b73f66445",
+      "project": "Global",
+      "name": "Content Dept",
+      "isolation": "worktree",
+      "cwd": "/home/x/.paseo/worktrees/3h9qcdkg/dept-content",
+      "branch": "refs/heads/dept/content",
+      "head": "5aeb166",
+      "coordinatorId": "df767ac3-f1b7-48d2-a862-e6fc9b34e182",
+      "coordinatorProject": "content",
+      "agents": 0,
+      "agentNames": []
+    },
+    {
+      "workspaceId": "wks_03b8823489d74815",
+      "project": "company-autopilot",
+      "name": "workstreams/nerv-m1-m2-launch",
+      "isolation": "local",
+      "cwd": "/run/media/x/2BFD-AF42/scripts/company-autopilot",
+      "branch": null,
+      "head": null,
+      "coordinatorId": null,
+      "coordinatorProject": null,
+      "agents": 2,
+      "agentNames": [
+        "CEO auto-recovery opencode/nemotron-3-ul",
+        "CEO auto-recovery opencode/nemotron-3-ul"
+      ]
+    },
+    {
+      "workspaceId": "wks_05c767297572d0d1",
+      "project": "company-autopilot",
+      "name": "workstreams/nerv-m1-m2-launch",
+      "isolation": "local",
+      "cwd": "/run/media/x/2BFD-AF42/scripts/company-autopilot",
+      "branch": null,
+      "head": null,
+      "coordinatorId": null,
+      "coordinatorProject": null,
+      "agents": 2,
+      "agentNames": [
+        "CEO auto-recovery opencode/nemotron-3-ul",
+        "CEO auto-recovery opencode/nemotron-3-ul"
+      ]
+    },
+    {
+      "workspaceId": "wks_07aaee15c139763f",
+      "project": "Global",
+      "name": "Global Main Workspace",
+      "isolation": "local",
+      "cwd": "/run/media/x/2BFD-AF42",
+      "branch": "refs/heads/workstreams/nerv-m1-m2-launch",
+      "head": "a35fc36",
+      "coordinatorId": "126bad0b-db21-4be8-b775-1226c72dd807",
+      "coordinatorProject": "global",
+      "agents": 22,
+      "agentNames": [
+        "Coordinator \u2014 Global",
+        "Project Coord + Quality \u2014 Central Main v",
+        "CEO \u2014 Global Main"
+      ]
+    },
+    {
+      "workspaceId": "wks_11730434048e326f",
+      "project": "x",
+      "name": "Investigate kilo code failure via paseo",
+      "isolation": "local",
+      "cwd": "/home/x",
+      "branch": "refs/heads/dept/atelier",
+      "head": "a35fc36",
+      "coordinatorId": null,
+      "coordinatorProject": null,
+      "agents": 0,
+      "agentNames": []
+    },
+    {
+      "workspaceId": "wks_151d9817145710fb",
+      "project": "dept-atelier",
+      "name": "Atelier Dept",
+      "isolation": "worktree",
+      "cwd": "/home/x/.paseo/worktrees/3h9qcdkg/dept-atelier",
+      "branch": "refs/heads/dept/atelier",
+      "head": "a35fc36",
+      "coordinatorId": "bf1e3c4e-9fb2-476b-8595-254c1da54dee",
+      "coordinatorProject": "atelier",
+      "agents": 0,
+      "agentNames": []
+    },
+    {
+      "workspaceId": "wks_18f6881b1bd67e40",
+      "project": "Global",
+      "name": "Engineering Dept",
+      "isolation": "worktree",
+      "cwd": "/home/x/.paseo/worktrees/3h9qcdkg/dept-engineering",
+      "branch": "refs/heads/dept/engineering",
+      "head": "acfde8a",
+      "coordinatorId": "10a66cac-bbcb-4640-8d65-3f132089403a",
+      "coordinatorProject": "engineering",
+      "agents": 0,
+      "agentNames": []
+    },
+    {
+      "workspaceId": "wks_1f81895a53756781",
+      "project": "company-autopilot",
+      "name": "workstreams/nerv-m1-m2-launch",
+      "isolation": "local",
+      "cwd": "/run/media/x/2BFD-AF42/scripts/company-autopilot",
+      "branch": null,
+      "head": null,
+      "coordinatorId": null,
+      "coordinatorProject": null,
+      "agents": 2,
+      "agentNames": [
+        "CEO auto-recovery opencode/nemotron-3-ul",
+        "CEO auto-recovery opencode/nemotron-3-ul"
+      ]
+    },
+    {
+      "workspaceId": "wks_282decdad8f55914",
+      "project": "Global",
+      "name": "Research Dept",
+      "isolation": "worktree",
+      "cwd": "/home/x/.paseo/worktrees/3h9qcdkg/dept-research",
+      "branch": "refs/heads/dept/research",
+      "head": "8588214",
+      "coordinatorId": "a96fbe2d-b662-4c4e-970d-35a2244a9353",
+      "coordinatorProject": "research",
+      "agents": 0,
+      "agentNames": []
+    },
+    {
+      "workspaceId": "wks_289287848f567e58",
+      "project": "dept-engineering",
+      "name": "Run opencode free limit monitor with threshold 2 and paseo notification",
+      "isolation": "worktree",
+      "cwd": "/home/x/.paseo/worktrees/3h9qcdkg/dept-engineering",
+      "branch": "refs/heads/dept/engineering",
+      "head": "acfde8a",
+      "coordinatorId": "10a66cac-bbcb-4640-8d65-3f132089403a",
+      "coordinatorProject": "engineering",
+      "agents": 0,
+      "agentNames": []
+    },
+    {
+      "workspaceId": "wks_30e2da75c8a42b13",
+      "project": "Test",
+      "name": "Greeting",
+      "isolation": "local",
+      "cwd": "/home/x/2BFD-AF42-test",
+      "branch": null,
+      "head": null,
+      "coordinatorId": null,
+      "coordinatorProject": null,
+      "agents": 0,
+      "agentNames": []
+    },
+    {
+      "workspaceId": "wks_325ba4af1f6b651f",
+      "project": "x",
+      "name": "trendpulse",
+      "isolation": "local",
+      "cwd": "/home/x",
+      "branch": "refs/heads/dept/atelier",
+      "head": "a35fc36",
+      "coordinatorId": null,
+      "coordinatorProject": null,
+      "agents": 0,
+      "agentNames": []
+    },
+    {
+      "workspaceId": "wks_3a407540e5654d61",
+      "project": "techware",
+      "name": "Techware",
+      "isolation": "local",
+      "cwd": "/home/x/.paseo/worktrees/2tkzcgnh/cute-pony",
+      "branch": null,
+      "head": null,
+      "coordinatorId": "bbfb9811-cc68-4c61-ba19-824cdee477fe",
+      "coordinatorProject": "cute-pony",
+      "agents": 0,
+      "agentNames": []
+    },
+    {
+      "workspaceId": "wks_4fa654e124b33b5d",
+      "project": "Test",
+      "name": "Initialize repository",
+      "isolation": "local",
+      "cwd": "/home/x/2BFD-AF42-test",
+      "branch": null,
+      "head": null,
+      "coordinatorId": null,
+      "coordinatorProject": null,
+      "agents": 0,
+      "agentNames": []
+    },
+    {
+      "workspaceId": "wks_53286ee0033814ca",
+      "project": "dept-ops-perf-v2-20260902",
+      "name": "perf-v2-manual",
+      "isolation": "worktree",
+      "cwd": "/home/x/.paseo/worktrees/3h9qcdkg/dept-ops-perf-v2-20260902",
+      "branch": "refs/heads/workstreams/perf-v2-compressed-delta-20260902",
+      "head": "3b2594d",
+      "coordinatorId": null,
+      "coordinatorProject": null,
+      "agents": 0,
+      "agentNames": []
+    },
+    {
+      "workspaceId": "wks_54c8c7395afe0723",
+      "project": "Global",
+      "name": "Ops+Infra Dept",
+      "isolation": "worktree",
+      "cwd": "/home/x/.paseo/worktrees/3h9qcdkg/dept-ops",
+      "branch": "refs/heads/workstreams/context-advanced-preview",
+      "head": "1315ba0",
+      "coordinatorId": "94e973a4-c67f-4884-b6b1-38eb596ee261",
+      "coordinatorProject": "ops",
+      "agents": 0,
+      "agentNames": []
+    },
+    {
+      "workspaceId": "wks_56af3a7afbb123be",
+      "project": "x",
+      "name": "cute-pony",
+      "isolation": "local",
+      "cwd": "/home/x",
+      "branch": "refs/heads/dept/atelier",
+      "head": "a35fc36",
+      "coordinatorId": null,
+      "coordinatorProject": null,
+      "agents": 0,
+      "agentNames": []
+    },
+    {
+      "workspaceId": "wks_61972d9214bba1eb",
+      "project": "tmp",
+      "name": "Review paseo plugin creation guide",
+      "isolation": "local",
+      "cwd": "/tmp",
+      "branch": null,
+      "head": null,
+      "coordinatorId": null,
+      "coordinatorProject": null,
+      "agents": 2,
+      "agentNames": [
+        "can you run a test to trigger the aislop",
+        "there is a file is a guide for create pa"
+      ]
+    },
+    {
+      "workspaceId": "wks_720cc96de02219dd",
+      "project": "tmp",
+      "name": "Trigger aislop gate test",
+      "isolation": "local",
+      "cwd": "/tmp",
+      "branch": null,
+      "head": null,
+      "coordinatorId": null,
+      "coordinatorProject": null,
+      "agents": 2,
+      "agentNames": [
+        "can you run a test to trigger the aislop",
+        "there is a file is a guide for create pa"
+      ]
+    },
+    {
+      "workspaceId": "wks_8a85a0bd43348347",
+      "project": "x",
+      "name": "x",
+      "isolation": "local",
+      "cwd": "/home/x",
+      "branch": "refs/heads/dept/atelier",
+      "head": "a35fc36",
+      "coordinatorId": null,
+      "coordinatorProject": null,
+      "agents": 0,
+      "agentNames": []
+    },
+    {
+      "workspaceId": "wks_a8caca6897c1668c",
+      "project": "dept-growth",
+      "name": "Growth Dept",
+      "isolation": "worktree",
+      "cwd": "/home/x/.paseo/worktrees/3h9qcdkg/dept-growth",
+      "branch": "refs/heads/dept/growth",
+      "head": "a35fc36",
+      "coordinatorId": "294e4e2d-b0a7-46e9-a119-069803957770",
+      "coordinatorProject": "growth",
+      "agents": 0,
+      "agentNames": []
+    },
+    {
+      "workspaceId": "wks_c9b381b3d8179410",
+      "project": "Media Company",
+      "name": "Media Company",
+      "isolation": "local",
+      "cwd": "/media/x/data",
+      "branch": null,
+      "head": null,
+      "coordinatorId": "393ff3fe-a539-4a0d-ad18-b1d5886e2f9d",
+      "coordinatorProject": "data",
+      "agents": 5,
+      "agentNames": [
+        "Coordinator \u2014 Video (Media Company)",
+        "Coordinator \u2014 Data",
+        "Media Company Coordinator - Client1 Vide"
+      ]
+    },
+    {
+      "workspaceId": "wks_d3d155e4fc0aee95",
+      "project": "company-autopilot",
+      "name": "workstreams/nerv-m1-m2-launch",
+      "isolation": "local",
+      "cwd": "/run/media/x/2BFD-AF42/scripts/company-autopilot",
+      "branch": null,
+      "head": null,
+      "coordinatorId": null,
+      "coordinatorProject": null,
+      "agents": 2,
+      "agentNames": [
+        "CEO auto-recovery opencode/nemotron-3-ul",
+        "CEO auto-recovery opencode/nemotron-3-ul"
+      ]
+    },
+    {
+      "workspaceId": "wks_db175d2fdf424862",
+      "project": "x",
+      "name": "Generate mapping of Paseo project workspace worktree",
+      "isolation": "local",
+      "cwd": "/home/x",
+      "branch": "refs/heads/dept/atelier",
+      "head": "a35fc36",
+      "coordinatorId": null,
+      "coordinatorProject": null,
+      "agents": 0,
+      "agentNames": []
+    }
+  ],
+  "worktrees": [
+    {
+      "path": "/run/media/x/2BFD-AF42",
+      "head": "a35fc366bfd5b05f49ee96f261683b7c38adb82c",
+      "branch": "refs/heads/workstreams/nerv-m1-m2-launch"
+    },
+    {
+      "path": "/home/x/.paseo/worktrees/3h9qcdkg/dept-atelier",
+      "head": "a35fc366bfd5b05f49ee96f261683b7c38adb82c",
+      "branch": "refs/heads/dept/atelier"
+    },
+    {
+      "path": "/home/x/.paseo/worktrees/3h9qcdkg/dept-content",
+      "head": "5aeb1665535ab2305cc772e27045a91e5370b717",
+      "branch": "refs/heads/dept/content"
+    },
+    {
+      "path": "/home/x/.paseo/worktrees/3h9qcdkg/dept-engineering",
+      "head": "acfde8a4aba15e4393412bc96bdef53135d586fa",
+      "branch": "refs/heads/dept/engineering"
+    },
+    {
+      "path": "/home/x/.paseo/worktrees/3h9qcdkg/dept-growth",
+      "head": "a35fc366bfd5b05f49ee96f261683b7c38adb82c",
+      "branch": "refs/heads/dept/growth"
+    },
+    {
+      "path": "/home/x/.paseo/worktrees/3h9qcdkg/dept-ops",
+      "head": "1315ba05fb06cddffead4c56bddc75cb83126c0f",
+      "branch": "refs/heads/workstreams/context-advanced-preview"
+    },
+    {
+      "path": "/home/x/.paseo/worktrees/3h9qcdkg/dept-ops-clean-20260902",
+      "head": "4c091996c44751b4b23420ae4049d0e113bac253",
+      "branch": "refs/heads/workstreams/clean-code-20260902"
+    },
+    {
+      "path": "/home/x/.paseo/worktrees/3h9qcdkg/dept-ops-fix-layout-20260902",
+      "head": "6aac95c36ff7b2077ead0dfd92e73cb7dfa1425f",
+      "branch": "refs/heads/workstreams/fix-layout-expose-overview-20260902"
+    },
+    {
+      "path": "/home/x/.paseo/worktrees/3h9qcdkg/dept-ops-mobile-20260902",
+      "head": "9ab57825a27b44bfe5378434b0a435c41aae5ed4",
+      "branch": "refs/heads/workstreams/mobile-overview-20260902"
+    },
+    {
+      "path": "/home/x/.paseo/worktrees/3h9qcdkg/dept-ops-perf-20260902",
+      "head": "612a3679e960fa12a7567cdaa9c4e05dccc89209",
+      "branch": "refs/heads/workstreams/perf-loading-20260902"
+    },
+    {
+      "path": "/home/x/.paseo/worktrees/3h9qcdkg/dept-ops-perf-v2-20260902",
+      "head": "3b2594d5d41b91464ae5bc646077ba95dd00f209",
+      "branch": "refs/heads/workstreams/perf-v2-compressed-delta-20260902"
+    },
+    {
+      "path": "/home/x/.paseo/worktrees/3h9qcdkg/dept-ops-radar-20260902",
+      "head": "7392c973f21d3db2487b8bab107e6253c4bda78e",
+      "branch": "refs/heads/workstreams/plugin-coordinator-radar"
+    },
+    {
+      "path": "/home/x/.paseo/worktrees/3h9qcdkg/dept-paseo-mobile",
+      "head": "a35fc366bfd5b05f49ee96f261683b7c38adb82c",
+      "branch": "refs/heads/workstreams/paseo-mobile-relay-weak-wifi-20260902"
+    },
+    {
+      "path": "/home/x/.paseo/worktrees/3h9qcdkg/dept-research",
+      "head": "85882144fc0a7122dcc564ba310d65d7d48d6343",
+      "branch": "refs/heads/dept/research"
+    },
+    {
+      "path": "/home/x/.paseo/worktrees/safe-o2-decisionlog",
+      "head": "f0ee89aa69c0cd21a38fefca2c712efe69843b63",
+      "branch": "refs/heads/workstreams/safe-o2-decisionlog"
+    }
+  ],
+  "orphanDirs": [
+    "logs",
+    "dept-insight",
+    "dept-project",
+    "dept-studio",
+    "amiable-starfish",
+    "unkempt-moth",
+    "dept-forge"
+  ],
+  "allWorktreeDirs": [
+    "dept-ops-perf-20260902",
+    "dept-research",
+    "logs",
+    "dept-engineering",
+    "dept-insight",
+    "dept-paseo-mobile",
+    "dept-ops-clean-20260902",
+    "dept-project",
+    "dept-ops-perf-v2-20260902",
+    "dept-atelier",
+    "dept-growth",
+    "dept-content",
+    "dept-studio",
+    "amiable-starfish",
+    "dept-ops",
+    "dept-ops-radar-20260902",
+    "unkempt-moth",
+    "dept-ops-fix-layout-20260902",
+    "dept-ops-mobile-20260902",
+    "dept-forge"
+  ],
+  "coordinatorRegistry": {
+    "version": 3,
+    "updatedAt": "2026-09-03T00:00:00.000Z",
+    "pool": {
+      "kind": "central",
+      "max_active": 15,
+      "eviction": "LRU",
+      "sticky_hours": 4,
+      "swimlanes": 5,
+      "max_concurrent_coordinators": 8,
+      "pinned": {
+        "note": "7 pinned (Global 4 + 3 Main Seniors) + 8 floating = 15 effective (5 swimlanes + 10 burst)",
+        "global": 4,
+        "main_seniors": 3,
+        "floating": 8
+      }
+    },
+    "coordinators": {
+      "126bad0b-db21-4be8-b775-1226c72dd807": {
+        "workspaceId": "wks_86e823d8c84d9c06",
+        "cwd": "/run/media/x/2BFD-AF42",
+        "project": "global",
+        "status": "idle",
+        "labels": {
+          "role": "coordinator",
+          "tier": "specialist",
+          "project": "global"
+        }
+      },
+      "1cec8797-8c71-4c2d-a198-3b31fdde9aa7": {
+        "workspaceId": "wks_0b17368def9e6d20",
+        "cwd": "/run/media/x/2BFD-AF42/infra",
+        "project": "security",
+        "status": "idle",
+        "labels": {
+          "role": "coordinator",
+          "tier": "specialist",
+          "project": "security"
+        }
+      },
+      "2b7cd418-66db-433a-815e-f47e6446edba": {
+        "workspaceId": "wks_86e823d8c84d9c06",
+        "cwd": "/run/media/x/2BFD-AF42",
+        "project": "home",
+        "status": "idle",
+        "labels": {
+          "role": "coordinator",
+          "tier": "specialist",
+          "project": "home"
+        }
+      },
+      "393ff3fe-a539-4a0d-ad18-b1d5886e2f9d": {
+        "workspaceId": "wks_c9b381b3d8179410",
+        "cwd": "/media/x/data",
+        "project": "data",
+        "status": "idle",
+        "labels": {
+          "role": "coordinator",
+          "tier": "specialist",
+          "project": "data"
+        }
+      },
+      "bbfb9811-cc68-4c61-ba19-824cdee477fe": {
+        "workspaceId": "wks_3a407540e5654d61",
+        "cwd": "/home/x/.paseo/worktrees/2tkzcgnh/cute-pony",
+        "project": "cute-pony",
+        "status": "idle",
+        "labels": {
+          "role": "coordinator",
+          "tier": "specialist",
+          "project": "cute-pony"
+        }
+      },
+      "10a66cac-bbcb-4640-8d65-3f132089403a": {
+        "workspaceId": "wks_18f6881b1bd67e40",
+        "cwd": "/home/x/.paseo/worktrees/3h9qcdkg/dept-engineering",
+        "project": "engineering",
+        "status": "idle",
+        "labels": {
+          "role": "coordinator",
+          "tier": "specialist",
+          "project": "engineering"
+        }
+      },
+      "a96fbe2d-b662-4c4e-970d-35a2244a9353": {
+        "workspaceId": "wks_282decdad8f55914",
+        "cwd": "/home/x/.paseo/worktrees/3h9qcdkg/dept-research",
+        "project": "research",
+        "status": "idle",
+        "labels": {
+          "role": "coordinator",
+          "tier": "specialist",
+          "project": "research"
+        }
+      },
+      "94e973a4-c67f-4884-b6b1-38eb596ee261": {
+        "workspaceId": "wks_54c8c7395afe0723",
+        "cwd": "/home/x/.paseo/worktrees/3h9qcdkg/dept-ops",
+        "project": "ops",
+        "status": "idle",
+        "labels": {
+          "role": "coordinator",
+          "tier": "specialist",
+          "project": "ops"
+        }
+      },
+      "df767ac3-f1b7-48d2-a862-e6fc9b34e182": {
+        "workspaceId": "wks_0355e19b73f66445",
+        "cwd": "/home/x/.paseo/worktrees/3h9qcdkg/dept-content",
+        "project": "content",
+        "status": "idle",
+        "labels": {
+          "role": "coordinator",
+          "tier": "specialist",
+          "project": "content"
+        }
+      },
+      "bf1e3c4e-9fb2-476b-8595-254c1da54dee": {
+        "workspaceId": "wks_151d9817145710fb",
+        "cwd": "/home/x/.paseo/worktrees/3h9qcdkg/dept-atelier",
+        "project": "atelier",
+        "status": "idle",
+        "labels": {
+          "role": "coordinator",
+          "tier": "specialist",
+          "project": "atelier",
+          "dept": "atelier",
+          "kind": "worktree"
+        },
+        "kind": "worktree",
+        "pool": "central"
+      },
+      "294e4e2d-b0a7-46e9-a119-069803957770": {
+        "workspaceId": "wks_a8caca6897c1668c",
+        "cwd": "/home/x/.paseo/worktrees/3h9qcdkg/dept-growth",
+        "project": "growth",
+        "status": "idle",
+        "labels": {
+          "role": "coordinator",
+          "tier": "specialist",
+          "project": "growth",
+          "dept": "growth",
+          "kind": "worktree"
+        },
+        "kind": "worktree",
+        "pool": "central"
+      },
+      "b8bcb17b-8e37-4f10-b7f7-6cbfb329eaee": {
+        "workspaceId": "wks_dropss26-template",
+        "cwd": "workstreams/dept/drop-ss26",
+        "project": "drop-ss26",
+        "status": "template",
+        "labels": {
+          "role": "coordinator",
+          "tier": "specialist",
+          "project": "drop-ss26",
+          "kind": "worktree"
+        },
+        "kind": "worktree",
+        "branch": "workstreams/dept/drop-ss26",
+        "pool": "central",
+        "manifest": "_working/coordinator/drop-ss26/manifest.json",
+        "board": "wiki/board-drop-ss26.md",
+        "task_project": "project:drop-ss26",
+        "borrow": {
+          "senior": {
+            "mode": "read-only",
+            "stays_in": "Main",
+            "dept": "atelier"
+          },
+          "junior": {
+            "adapted_cwd": "project clone (isolated worktree)",
+            "memory": "Persistent <4k + Project 16k TTL10d"
+          }
+        },
+        "memory": {
+          "persistent": {
+            "path": "viking://agent/jr-atelier/memory.md",
+            "cap": "<4k"
+          },
+          "project": {
+            "path": "_working/coordinator/drop-ss26/ + viking://resources/project-drop-ss26",
+            "cap": "16k",
+            "ttl": "10d"
+          }
+        }
+      },
+      "ef93fe9f-001f-46e2-80d7-f64f781e6b16": {
+        "workspaceId": "wks_algolab-template",
+        "cwd": "workstreams/dept/algo-lab",
+        "project": "algo-lab",
+        "status": "template",
+        "labels": {
+          "role": "coordinator",
+          "tier": "specialist",
+          "project": "algo-lab",
+          "kind": "worktree"
+        },
+        "kind": "worktree",
+        "branch": "workstreams/dept/algo-lab",
+        "pool": "central",
+        "manifest": "_working/coordinator/algo-lab/manifest.json",
+        "board": "wiki/board-algo-lab.md",
+        "task_project": "project:algo-lab",
+        "borrow": {
+          "senior": {
+            "mode": "read-only",
+            "stays_in": "Main",
+            "dept": "forge"
+          },
+          "junior": {
+            "adapted_cwd": "project clone (isolated worktree)",
+            "memory": "Persistent <4k + Project 16k TTL10d"
+          }
+        },
+        "memory": {
+          "persistent": {
+            "path": "viking://agent/jr-forge/memory.md",
+            "cap": "<4k"
+          },
+          "project": {
+            "path": "_working/coordinator/algo-lab/ + viking://resources/project-algo-lab",
+            "cap": "16k",
+            "ttl": "10d"
+          }
+        }
+      }
+    }
+  },
+  "agentsByCwd": {
+    "/run/media/x/2BFD-AF42": 22,
+    "~/.paseo/worktrees/3h9qcdkg/dept-ops": 15,
+    "~/.paseo/worktrees/3h9qcdkg/dept-growth": 1,
+    "~/.paseo/worktrees/3h9qcdkg/dept-atelier": 1,
+    "~/.paseo/worktrees/3h9qcdkg/dept-content": 2,
+    "~/.paseo/worktrees/3h9qcdkg/dept-research": 3,
+    "~/.paseo/worktrees/3h9qcdkg/dept-engineering": 9,
+    "~": 6,
+    "~/2BFD-AF42-test": 4,
+    "/media/x/data": 5,
+    "~/.paseo/worktrees/2tkzcgnh/cute-pony": 1,
+    "/tmp": 2,
+    "~/.paseo/worktrees/3h9qcdkg/dept-ops-perf-v2-20260902": 1,
+    "/run/media/x/2BFD-AF42/scripts/company-autopilot": 2
+  },
+  "schedules": [
+    {
+      "id": "31129bce",
+      "name": "periodic-security-review",
+      "cadence": "cron:0 2 * * * (UTC)",
+      "status": "active"
+    },
+    {
+      "id": "9aa63aaa",
+      "name": "tech-briefing",
+      "cadence": "cron:30 6 * * * (America/New_York)",
+      "status": "active"
+    },
+    {
+      "id": "f5a190a1",
+      "name": "deep-research",
+      "cadence": "cron:0 7 * * 0 (UTC)",
+      "status": "active"
+    },
+    {
+      "id": "a41ad637",
+      "name": "repo-maintenance",
+      "cadence": "cron:0 5 * * 6 (UTC)",
+      "status": "active"
+    },
+    {
+      "id": "20144f97",
+      "name": "weekly-report",
+      "cadence": "cron:0 8 * * 1 (UTC)",
+      "status": "active"
+    },
+    {
+      "id": "0836cb9f",
+      "name": "weekly-security-audit",
+      "cadence": "cron:0 3 * * 0 (UTC)",
+      "status": "active"
+    },
+    {
+      "id": "trendpulsa-deep-research",
+      "name": "trendpulsa-deep-research",
+      "cadence": "cron:0 7 * * 0 (UTC)",
+      "status": "active"
+    },
+    {
+      "id": "trendpulsa-repo-maintenance",
+      "name": "trendpulsa-repo-maintenance",
+      "cadence": "cron:0 5 * * 6 (UTC)",
+      "status": "active"
+    },
+    {
+      "id": "trendpulsa-security-review",
+      "name": "trendpulsa-security-review",
+      "cadence": "cron:0 2 * * * (UTC)",
+      "status": "active"
+    },
+    {
+      "id": "trendpulsa-self-improve-review",
+      "name": "trendpulsa-self-improve-review",
+      "cadence": "cron:0 9 1,15 * * (UTC)",
+      "status": "active"
+    },
+    {
+      "id": "trendpulsa-weekly-report",
+      "name": "trendpulsa-weekly-report",
+      "cadence": "cron:0 8 * * 1 (UTC)",
+      "status": "active"
+    },
+    {
+      "id": "trendpulsa-weekly-security-audit",
+      "name": "trendpulsa-weekly-security-audit",
+      "cadence": "cron:0 3 * * 0 (UTC)",
+      "status": "active"
+    },
+    {
+      "id": "df8deb8d",
+      "name": "morning-digest",
+      "cadence": "cron:0 8 * * * (America/New_York)",
+      "status": "active"
+    },
+    {
+      "id": "4c88e0d8",
+      "name": "weekly-backup",
+      "cadence": "cron:0 4 * * 0 (UTC)",
+      "status": "active"
+    },
+    {
+      "id": "8427dea4",
+      "name": "techware-daily-ideas",
+      "cadence": "cron:30 9 * * * (America/New_York)",
+      "status": "active"
+    },
+    {
+      "id": "ba8ce1d3",
+      "name": "openviking-3day-evaluation",
+      "cadence": "cron:0 9 3 9 * (UTC)",
+      "status": "completed"
+    },
+    {
+      "id": "8b657530",
+      "name": "opencode-free-limit-paseo",
+      "cadence": "cron:*/15 * * * * (Asia/Bangkok)",
+      "status": "active"
+    },
+    {
+      "id": "59980784",
+      "name": "openviking-3day-evaluation-throttled",
+      "cadence": "cron:0 9 3 9 * (UTC)",
+      "status": "active"
+    },
+    {
+      "id": "6d591b2f",
+      "name": "memory-unification-weekly",
+      "cadence": "cron:0 4 * * 1",
+      "status": "active"
+    }
+  ]
+}

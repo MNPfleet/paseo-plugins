@@ -1,0 +1,6 @@
+{
+  "id": "paseo-dashboard",
+  "requirements": {
+    "paseo": ">=0.11.0"
+  }
+}

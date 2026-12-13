@@ -1,0 +1,28 @@
+{
+  "name": "paseo-opencode-rate-limit",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Per-project OpenCode rate limit isolation for Paseo",
+  "type": "module",
+  "files": [
+    "paseo-plugin.json",
+    "OVERVIEW.md",
+    "index.server.ts",
+    "shared/",
+    "server/",
+    "bin/"
+  ],
+  "dependencies": {
+    "@getpaseo/plugin": "0.16.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  },
+  "scripts": {
+    "build": "tsc",
+    "lint": "tsc --noEmit --noUnusedLocals --noUnusedParameters",
+    "typecheck": "tsc --noEmit"
+  }
+}
