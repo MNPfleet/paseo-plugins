@@ -1,0 +1,6 @@
+{
+  "id": "paseo-wg",
+  "requirements": {
+    "paseo": ">=0.11.0"
+  }
+}

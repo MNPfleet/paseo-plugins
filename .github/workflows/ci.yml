@@ -58,6 +58,7 @@ jobs:
           - session-restore
           - inbox
           - paseo-opencode-designs
+          - paseo-wg
     defaults:
       run:
         working-directory: ${{ matrix.plugin }}
