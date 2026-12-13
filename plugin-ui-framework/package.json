@@ -26,6 +26,6 @@
     "sass": "1.83.1",
     "typescript": "^5.9.3",
     "vitest": "^3.2.7",
-    "webpack": "5.98.0"
+    "webpack": "5.104.1"
   }
 }
