@@ -36,6 +36,9 @@ jobs:
           - autonomous-workspace-swarm
           - plugin-ui-framework
           - agentchat-htmlframe
+          - advisor-suggestions
+          - paseo-taskwarrior-dashboard
+          - shared-browser
     defaults:
       run:
         working-directory: ${{ matrix.plugin }}
