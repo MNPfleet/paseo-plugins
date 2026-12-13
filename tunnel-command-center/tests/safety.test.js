@@ -7,6 +7,7 @@ import assert from "node:assert";
 import * as fs from "fs";
 import * as os from "os";
 import * as path from "path";
+import { fileURLToPath } from "node:url";
 
 // We test the safety module logic by importing the compiled JS. Since the
 // plugin uses TypeScript with ESM, we test the pure logic functions directly
@@ -182,7 +183,7 @@ function stripComments(src) {
 
 describe("zero root operations", () => {
   it("plugin code does not invoke setup-wireguard.sh", () => {
-    const pluginDir = "/home/x/2BFD-AF42-command/plugins/tunnel-command-center";
+    const pluginDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
     const files = [
       "index.server.ts",
       "index.client.tsx",
@@ -201,7 +202,7 @@ describe("zero root operations", () => {
   });
 
   it("plugin does not access paseo-wg directory", () => {
-    const pluginDir = "/home/x/2BFD-AF42-command/plugins/tunnel-command-center";
+    const pluginDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
     const files = [
       "index.server.ts",
       "index.client.tsx",
@@ -221,7 +222,7 @@ describe("zero root operations", () => {
   });
 
   it("plugin code does not use flock", () => {
-    const pluginDir = "/home/x/2BFD-AF42-command/plugins/tunnel-command-center";
+    const pluginDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
     const files = ["shared/safety.ts", "shared/rotation.ts", "shared/state.ts"];
     for (const f of files) {
       const content = stripComments(fs.readFileSync(path.join(pluginDir, f), "utf8"));

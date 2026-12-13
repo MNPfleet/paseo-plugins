@@ -5,10 +5,12 @@
 import { describe, it } from "node:test";
 import assert from "node:assert";
 import * as fs from "fs";
+import * as os from "os";
 import * as path from "path";
+import { fileURLToPath } from "node:url";
 
-const PLUGIN_DIR = "/home/x/2BFD-AF42-command/plugins/tunnel-command-center";
-const STATE_DIR = "/home/x/.paseo/state";
+const PLUGIN_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const STATE_DIR = path.join(os.homedir(), ".paseo", "state");
 const MARKER = path.join(STATE_DIR, "tunnel-command-center.single-owner");
 
 // Read the rotation.ts source to verify dead-code behavior

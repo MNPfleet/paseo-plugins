@@ -5,8 +5,10 @@ import { describe, it } from "node:test";
 import assert from "node:assert";
 import * as fs from "fs";
 import * as path from "path";
+import { fileURLToPath } from "node:url";
 
-const PLUGIN_DIR = "/home/x/2BFD-AF42-command/plugins/tunnel-command-center";
+// Path-relative so tests run anywhere (CI clones at other locations).
+const PLUGIN_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 function readHealthSource() {
   return fs.readFileSync(path.join(PLUGIN_DIR, "shared/health.ts"), "utf8");
