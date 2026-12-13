@@ -54,6 +54,10 @@ jobs:
           - paseo-git-status
           - paseo-opencode-rate-limit
           - paseo-quick-notes
+          - paseo-task-inbox
+          - session-restore
+          - inbox
+          - paseo-opencode-designs
     defaults:
       run:
         working-directory: ${{ matrix.plugin }}

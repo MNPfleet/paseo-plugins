@@ -1,0 +1,7 @@
+{
+  "id": "paseo-opencode-designs",
+  "name": "OpenDesigns",
+  "requirements": {
+    "paseo": ">=0.12.0"
+  }
+}
