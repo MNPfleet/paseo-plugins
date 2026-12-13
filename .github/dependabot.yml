@@ -201,6 +201,13 @@ updates:
     labels: ["dependencies"]
     groups:
       minor-patch: { patterns: ["*"], update-types: ["minor", "patch"] }
+  - package-ecosystem: npm
+    directory: /paseo-wg
+    schedule: { interval: monthly, day: 1 }
+    open-pull-requests-limit: 5
+    labels: ["dependencies"]
+    groups:
+      minor-patch: { patterns: ["*"], update-types: ["minor", "patch"] }
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly, day: 1 }
