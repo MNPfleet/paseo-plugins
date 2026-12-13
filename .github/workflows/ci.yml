@@ -43,6 +43,9 @@ jobs:
           - model-gate
           - dev-ports
           - playbook
+          - quality-gate
+          - workspace-companion
+          - linear
     defaults:
       run:
         working-directory: ${{ matrix.plugin }}

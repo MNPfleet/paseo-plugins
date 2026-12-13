@@ -1,0 +1,6 @@
+{
+  "id": "workspace-companion",
+  "requirements": {
+    "paseo": ">=0.8.0"
+  }
+}
