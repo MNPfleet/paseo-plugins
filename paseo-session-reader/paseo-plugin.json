@@ -1,6 +1,0 @@
-{
-  "id": "paseo-session-reader",
-  "requirements": {
-    "paseo": ">=0.16.0"
-  }
-}

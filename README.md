@@ -25,7 +25,7 @@ One line per plugin directory: name, purpose (from `paseo-plugin.json`), and gat
 | paseo-paperclip-encrypted-link | — | Full gates green |
 | paseo-paperclip-mobile | — | Full gates green |
 | paseo-quick-notes | — | Full gates green |
-| paseo-session-reader | — | PUBLIC alpha: https://github.com/MNPfleet/paseo-session-reader (release v0.1.0-alpha.1). Private monorepo copy remains as a mirror pending a dedupe decision. |
+| — | — | paseo-session-reader moved out: canonical public repo https://github.com/MNPfleet/paseo-session-reader (alpha v0.1.0-alpha.1); private copy removed per owner decision p4. |
 | paseo-task-inbox | — | Full gates green |
 | paseo-taskwarrior-dashboard | — | No build by design (tsx/strip-types runtime; typecheck is the gate) |
 | paseo-wg | — | SENSITIVE — see `paseo-wg/README.md`. Imported for preservation and audit only; do not enable without an explicit owner GO. |
