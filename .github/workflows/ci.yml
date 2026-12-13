@@ -50,6 +50,10 @@ jobs:
           - paperclip-paseo-plugin
           - paseo-paperclip-mobile
           - paseo-paperclip-encrypted-link
+          - paseo-dashboard
+          - paseo-git-status
+          - paseo-opencode-rate-limit
+          - paseo-quick-notes
     defaults:
       run:
         working-directory: ${{ matrix.plugin }}
