@@ -46,7 +46,6 @@ jobs:
           - quality-gate
           - workspace-companion
           - linear
-          - paseo-session-reader
           - paperclip-paseo-plugin
           - paseo-paperclip-mobile
           - paseo-paperclip-encrypted-link
