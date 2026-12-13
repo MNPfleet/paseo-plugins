@@ -1,0 +1,37 @@
+{
+  "name": "paseo-agent-manager",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Paseo plugin exposing the agent manager protocol (six departments + groups) with a protocol-routed agent loop",
+  "files": [
+    "paseo-plugin.json",
+    "index.client.ts",
+    "index.client.tsx",
+    "index.server.ts",
+    "index.server.tsx",
+    "client/",
+    "server/",
+    "shared/"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test --test-force-exit 'server/**/*.test.ts' 'client/**/*.test.ts' 'shared/**/*.test.ts'",
+    "lint": "tsc --noEmit --noUnusedLocals --noUnusedParameters",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@getpaseo/client": "0.9.2",
+    "@getpaseo/protocol": "0.9.2",
+    "react": "19.1.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@getpaseo/plugin": "0.9.2",
+    "@types/node": "^22.20.2",
+    "@types/react": "~19.2.0",
+    "@types/react-native": "^0.73.0",
+    "react-native": "0.81.5",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}

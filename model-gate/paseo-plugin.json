@@ -1,0 +1,4 @@
+{
+  "id": "model-gate",
+  "requirements": { "paseo": ">=0.12.0" }
+}

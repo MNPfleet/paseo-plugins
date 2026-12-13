@@ -1,0 +1,80 @@
+title: Brief Checklist — 6-Field Pre-Send Validation
+description: |
+  Embeds the 6-field brief checklist from brief-checklist-procedure.md.
+  Every non-trivial send requires all 6 fields logged BEFORE send.
+  Trivial sends (single read-only lookup, no dispatch, <5min, zero irreversibles)
+  need only a 1-line intent.
+
+inputs:
+  dispatchId: { type: string, required: true }
+  userIntentQuote: { type: string, required: true }
+  contentClassScope: { type: string, required: true }  # public | lane-internal | mixed
+  constraints: { type: string, required: true }
+  doneCriteria: { type: string, required: true }
+  explicitOutOfScope: { type: string, required: true }
+  briefTextSha: { type: string, required: true }
+  briefTextRef: { type: string, required: true }
+
+steps:
+  - id: validate-scope
+    role: { name: validator, prompt: "Validate that content_class_scope is present and valid (public | lane-internal | mixed). Missing scope = BLOCKED per brief-checklist-procedure.md." }
+    inputs: [contentClassScope]
+    outcomes: [valid, missing_scope]
+    on:
+      missing_scope: { goto: block-send }
+
+  - id: validate-intent
+    role: { name: validator, prompt: "Validate that user_intent_quote is verbatim and ≤280 characters. Report if too long or not verbatim." }
+    needs: [validate-scope]
+    inputs: [userIntentQuote]
+    outcomes: [valid]
+
+  - id: validate-constraints
+    role: { name: validator, prompt: "Validate that constraints include R1-R7 / add-only / R4 / no-external_directory / approvals + irreversibles as applicable. Report missing constraints." }
+    needs: [validate-intent]
+    inputs: [constraints]
+    outcomes: [valid]
+
+  - id: validate-done-criteria
+    role: { name: validator, prompt: "Validate that done_criteria is testable and defines PASS. Report if not testable." }
+    needs: [validate-constraints]
+    inputs: [doneCriteria]
+    outcomes: [valid]
+
+  - id: validate-out-of-scope
+    role: { name: validator, prompt: "Validate that explicit_out_of_scope is present and non-empty." }
+    needs: [validate-done-criteria]
+    inputs: [explicitOutOfScope]
+    outcomes: [valid]
+
+  - id: validate-sha-ref
+    role: { name: validator, prompt: "Validate that brief_text_sha and brief_text_ref point to an existing sidecar file lane.log.full.<dispatch_id>. Report if missing." }
+    needs: [validate-out-of-scope]
+    inputs: [briefTextSha, briefTextRef, dispatchId]
+    outcomes: [valid]
+
+  - id: log-brief
+    role: { name: logger, prompt: "Dual-log the brief to lane.log + DECISIONS with dispatchId, scope, SHA, and ref. Mark as ACCEPTED." }
+    needs: [validate-sha-ref]
+    inputs: [dispatchId, userIntentQuote, contentClassScope, constraints, doneCriteria, explicitOutOfScope, briefTextSha, briefTextRef]
+    outcomes: [logged]
+
+  - id: block-send
+    role: { name: blocker, prompt: "BLOCK: Brief checklist incomplete — missing required field. Do not send until all 6 fields are present." }
+    needs: [validate-scope]
+    outcomes: [blocked]
+
+defaults:
+  main:
+    enforcementMode: "monitor_only"
+
+roles:
+  validator:
+    mode: plan
+    readOnly: true
+  logger:
+    mode: plan
+    readOnly: true
+  blocker:
+    mode: bypassPermissions
+    readOnly: false
