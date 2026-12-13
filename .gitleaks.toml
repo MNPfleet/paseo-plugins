@@ -1,0 +1,5 @@
+title = "paseo-plugins gitleaks config"
+
+[allowlist]
+description = "Lane C redaction-test fixtures: synthetic fake tokens used to prove secret redaction works."
+paths = ['''autonomous-workspace-swarm/test/(limits|tools)\.test\.ts$''']
