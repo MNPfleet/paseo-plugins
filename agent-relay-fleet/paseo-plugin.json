@@ -1,0 +1,8 @@
+{
+  "id": "agent-relay-fleet",
+  "name": "Agent Relay Fleet",
+  "media": [],
+  "requirements": {
+    "paseo": ">=0.18.2"
+  }
+}

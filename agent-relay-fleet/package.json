@@ -1,0 +1,37 @@
+{
+  "name": "agent-relay-fleet",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Seat registry, relay-only routing, and verified delivery for Paseo agent fleets.",
+  "files": [
+    "paseo-plugin.json",
+    "OVERVIEW.md",
+    "OVERVIEW.*.md",
+    "README.md",
+    "index.client.tsx",
+    "index.server.ts",
+    "client/",
+    "server/",
+    "shared/"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "test:load": "tsx tests/load-smoke.ts",
+    "check:not-installed": "node scripts/check-not-installed.mjs",
+    "lint": "tsc --noEmit --noUnusedLocals --noUnusedParameters",
+    "build": "tsc -p tsconfig.build.json",
+    "test:live": "tsx tests/live-cli-smoke.ts"
+  },
+  "devDependencies": {
+    "@getpaseo/plugin": "0.20.0",
+    "@tanstack/react-query": "^5.90.11",
+    "@types/node": "^24.10.1",
+    "@types/react": "~19.2.0",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "zod": "^4.4.3"
+  }
+}

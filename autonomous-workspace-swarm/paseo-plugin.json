@@ -1,0 +1,9 @@
+{
+  "id": "autonomous-workspace-swarm",
+  "name": "Autonomous Workspace Swarm",
+  "description": "Cross-agent coordination for Paseo: swarm seats with leader election, durable ordered agent mail, a task board, background-task stop guarantees, and daemon-restart-safe recovery.",
+  "requirements": {
+    "paseo": ">=0.20.0"
+  },
+  "media": []
+}

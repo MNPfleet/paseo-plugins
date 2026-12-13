@@ -1,0 +1,9 @@
+{
+  "id": "tunnel-command-center",
+  "name": "Tunnel Command Center",
+  "icon": "Shield",
+  "requirements": {
+    "paseo": ">=0.20.0"
+  },
+  "media": []
+}
