@@ -39,6 +39,10 @@ jobs:
           - advisor-suggestions
           - paseo-taskwarrior-dashboard
           - shared-browser
+          - paseo-agent-manager
+          - model-gate
+          - dev-ports
+          - playbook
     defaults:
       run:
         working-directory: ${{ matrix.plugin }}

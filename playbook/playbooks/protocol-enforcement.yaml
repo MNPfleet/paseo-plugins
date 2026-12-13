@@ -1,0 +1,96 @@
+title: Protocol Enforcement — Ellis Relay Standing Rules
+description: |
+  Embeds the 10 standing rules from ellis-protocol-context.md §3 as enforceable
+  playbook steps. Hybrid enforcement (B3): irreversible actions are blocked,
+  everything else is monitored and logged.
+
+inputs: {}
+
+steps:
+  - id: check-permit-queue
+    role: { name: monitor, prompt: "Check the permit queue for pending permissions. Auto-clear external_directory permissions only. Log all other permission requests without clearing." }
+    inputs: []
+    outcomes: [checked]
+    on:
+      checked: { goto: verify-uuid-logging }
+
+  - id: verify-uuid-logging
+    role: { name: monitor, prompt: "Verify that every agent spawn/dispatch in the current session has a UUID line in lane.log before the spawn. Report any missing UUID lines." }
+    needs: [check-permit-queue]
+    outcomes: [verified, missing_uuid]
+    on:
+      missing_uuid: { goto: flag-missing-uuid }
+      verified: { goto: check-relay-verdicts }
+
+  - id: flag-missing-uuid
+    role: { name: monitor, prompt: "Flag any agent spawn/dispatch that lacked a UUID lane.log line. Report the agent ID and timestamp." }
+    needs: [verify-uuid-logging]
+    outcomes: [flagged]
+
+  - id: check-relay-verdicts
+    role: { name: monitor, prompt: "Check that relay verdicts were reported unfiltered to Ellis/CEO on the same turn. Report any filtered or delayed verdicts." }
+    needs: [verify-uuid-logging]
+    outcomes: [checked]
+
+  - id: check-dual-log
+    role: { name: monitor, prompt: "Verify that all decisions in the current session were dual-logged to lane.log + DECISIONS. Report any missing dual-log entries." }
+    needs: [check-relay-verdicts]
+    outcomes: [checked]
+
+  - id: check-secrets
+    role: { name: monitor, prompt: "Verify that secrets are paths only (never values in logs) and that secret files have mode 600. Report any violations." }
+    needs: [check-dual-log]
+    outcomes: [checked]
+
+  - id: check-no-bare-approvals
+    role: { name: monitor, prompt: "Check that no bare approvals were given — all approvals must carry a review pack in Canvas/inbox/chat. Report any bare approvals." }
+    needs: [check-secrets]
+    outcomes: [checked]
+
+  - id: gate-protocol-change
+    gate: { question: "Protocol change proposed — team + Security review required before proceeding. Approve only after both reviews." }
+    needs: [check-no-bare-approvals]
+    outcomes: [approved, rejected]
+    on:
+      rejected: { goto: block-protocol-change }
+      approved: { goto: check-irreversible-go }
+
+  - id: block-protocol-change
+    role: { name: blocker, prompt: "BLOCK: Protocol change rejected — requires team + Security review first. Do not proceed." }
+    needs: [gate-protocol-change]
+    outcomes: [blocked]
+
+  - id: check-irreversible-go
+    gate: { question: "Irreversible action proposed — explicit user GO required (PAUL'S RULE — no bundled GO). Approve only with separate per-item user GO." }
+    needs: [gate-protocol-change]
+    outcomes: [go_given, go_missing]
+    on:
+      go_missing: { goto: block-irreversible }
+      go_given: { goto: protocol-complete }
+
+  - id: block-irreversible
+    role: { name: blocker, prompt: "BLOCK: Irreversible action rejected — explicit user GO required (PAUL'S RULE — no bundled GO)." }
+    needs: [check-irreversible-go]
+    outcomes: [blocked]
+
+  - id: protocol-complete
+    role: { name: monitor, prompt: "Protocol enforcement check complete. All standing rules verified. Report status to Ellis/CEO." }
+    needs: [check-irreversible-go]
+    outcomes: [complete]
+
+after:
+  - id: protocol-retro
+    role: { name: monitor, prompt: "Write a retro of this protocol enforcement run to lane.log + DECISIONS. Include any violations found and actions taken." }
+    inputs: []
+
+defaults:
+  main:
+    enforcementMode: "monitor_only"  # OFF until team + Security GO
+
+roles:
+  monitor:
+    mode: plan
+    readOnly: true
+  blocker:
+    mode: bypassPermissions
+    readOnly: false

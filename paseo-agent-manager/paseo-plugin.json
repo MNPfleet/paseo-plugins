@@ -1,0 +1,8 @@
+{
+  "id": "paseo-agent-manager",
+  "$comment": "Agent manager protocol plugin — exposes the six-department agent protocol with a protocol-routed agent loop.",
+  "media": [],
+  "requirements": {
+    "paseo": ">=0.9.0"
+  }
+}
