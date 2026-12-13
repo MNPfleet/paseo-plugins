@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Repo guard: pre-push branch protection for agents.
+# Agents must work on branches and open PRs; direct pushes to main are blocked.
+# Owner override (deliberate, logged): ALLOW_MAIN_PUSH=1 git push
+set -u
+[ "${GUARD_ALLOW:-}" = "1" ] && exit 0
+
+blocked=0
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ] && [ "${ALLOW_MAIN_PUSH:-}" != "1" ]; then
+    # Initial-repo exception is handled by the human owner with ALLOW_MAIN_PUSH=1.
+    blocked=1
+  fi
+done
+
+if [ "$blocked" = "1" ]; then
+  cat >&2 <<'EOF'
+GUARD-BLOCK: direct pushes to main are blocked for agents.
+Do this instead:
+  git checkout -b agent/<short-task>
+  git push -u origin agent/<short-task>
+  gh pr create --title "..." --body "..."
+Owner override for deliberate direct pushes: ALLOW_MAIN_PUSH=1 git push
+EOF
+  exit 1
+fi
+exit 0

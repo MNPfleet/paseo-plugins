@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# Repo guard: pre-commit secret + junk-file block.
+# Activate with: git config core.hooksPath .githooks
+# Bypass (owner only, emergencies): GUARD_ALLOW=1 git commit ...
+set -u
+[ "${GUARD_ALLOW:-}" = "1" ] && exit 0
+
+fail=0
+staged=$(git diff --cached --name-only --diff-filter=ACM)
+
+# 1) Block credential/env/key files by name, anywhere in the tree.
+if printf '%s\n' "$staged" | grep -Eq '(^|/)\.env(\..*)?$|(^|/)[^/]*\.(pem|key|p12|pfx)$|(^|/)id_(rsa|ed25519|ecdsa)(\.pub)?$|(^|/)credentials(\..*)?$|(^|/)\.paseo(/|$)'; then
+  echo "GUARD-BLOCK: staged files include env/credential/key material (names only):" >&2
+  printf '%s\n' "$staged" | grep -E '(^|/)\.env|(^|/)[^/]*\.(pem|key|p12|pfx)$|(^|/)id_(rsa|ed25519)(\.pub)?$|(^|/)credentials|(^|/)\.paseo(/|$)' >&2
+  fail=1
+fi
+
+# 2) Block build artifacts / dependency trees sneaking past .gitignore.
+if printf '%s\n' "$staged" | grep -Eq '(^|/)node_modules/|(^|/)dist/'; then
+  echo "GUARD-BLOCK: staged files under node_modules/ or dist/ — these are generated, never commit them." >&2
+  fail=1
+fi
+
+# 3) Block likely real secrets in added lines (file names shown, never secret values).
+#    Allowlist: obvious synthetic fixtures used by Lane C redaction tests.
+hits=$(git diff --cached -U0 --no-color | grep '^+' | grep -v '^+++' \
+  | grep -E 'BEGIN [A-Z ]*PRIVATE KEY|sk_live_[A-Za-z0-9]|github_pat_[A-Za-z0-9_]|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}' \
+  | grep -vF 'ghp_abcdefghijklmnopqrstuvwxyz0123456789' \
+  | grep -vF 'AKIAIOSFODNN7EXAMPLE' \
+  | grep -vF 'MIIE' || true)
+if [ -n "$hits" ]; then
+  echo "GUARD-BLOCK: staged diff contains likely secret material. Files involved:" >&2
+  git diff --cached --name-only | while read -r f; do
+    if git diff --cached -U0 --no-color -- "$f" | grep '^+' | grep -Eq 'BEGIN [A-Z ]*PRIVATE KEY|sk_live_|github_pat_|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}'; then
+      echo "  $f" >&2
+    fi
+  done
+  echo "Remove the secret (use env vars / secret store, paths only in code) and re-commit." >&2
+  fail=1
+fi
+
+# 4) Block oversized files (>10 MB) — catches accidental binaries/data dumps.
+max=0; worst=""
+for f in $staged; do
+  [ -f "$f" ] || continue
+  sz=$(wc -c < "$f" | tr -d ' ')
+  if [ "$sz" -gt 10485760 ] && [ "$sz" -gt "$max" ]; then max=$sz; worst=$f; fi
+done
+if [ -n "$worst" ]; then
+  echo "GUARD-BLOCK: $worst is $max bytes (>10MB). Use Git LFS or keep the artifact out of git." >&2
+  fail=1
+fi
+
+exit $fail
