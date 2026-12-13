@@ -1,0 +1,438 @@
+{
+ "description": "Lane Overview Dashboard \u2014 graph protocol v1. Source of truth for rendering the hierarchy. Mirrors lane-overview-plugin-spec.md \u00a70 + \u00a70.1 roster (2026-10-11). Statuses: running|idle|vacant|proposed.",
+ "edges": [
+  {
+   "from": "global-main",
+   "label": "report + relay (never dispatch)",
+   "to": "ceo",
+   "type": "guard"
+  },
+  {
+   "from": "ceo",
+   "label": "dispatch <uuid>",
+   "type": "dispatch"
+  },
+  {
+   "from": "ceo",
+   "to": "cto",
+   "type": "dispatch"
+  },
+  {
+   "from": "ceo",
+   "to": "sec",
+   "type": "dispatch"
+  },
+  {
+   "from": "ceo",
+   "to": "lib",
+   "type": "dispatch"
+  },
+  {
+   "from": "ceo",
+   "to": "qg",
+   "type": "dispatch"
+  },
+  {
+   "from": "ceo",
+   "to": "ins-sr",
+   "type": "dispatch"
+  },
+  {
+   "from": "ceo",
+   "to": "for-sr",
+   "type": "dispatch"
+  },
+  {
+   "from": "ceo",
+   "to": "stu-sr",
+   "type": "dispatch"
+  },
+  {
+   "from": "ceo",
+   "to": "ate-sr",
+   "type": "dispatch"
+  },
+  {
+   "from": "ceo",
+   "to": "gro-sr",
+   "type": "dispatch"
+  },
+  {
+   "from": "for-sr",
+   "label": "verify-before-promote",
+   "to": "for-jr",
+   "type": "guard"
+  },
+  {
+   "from": "stu-sr",
+   "label": "verify-before-promote",
+   "to": "stu-jr",
+   "type": "guard"
+  },
+  {
+   "from": "ops",
+   "label": "proposed, unapproved",
+   "to": "plug-owner",
+   "type": "proposed"
+  },
+  {
+   "from": "<any-agent>",
+   "label": "question permissions / irreversible approvals (R4)",
+   "to": "user",
+   "type": "escalate"
+  },
+  {
+   "from": "<any-agent>",
+   "label": "lane.log retire line",
+   "to": "archived",
+   "type": "retire"
+  },
+  {
+   "from": "ins-sr",
+   "label": "verify-before-promote",
+   "to": "ins-jr",
+   "type": "guard"
+  },
+  {
+   "from": "ate-sr",
+   "label": "verify-before-promote",
+   "to": "ate-jr",
+   "type": "guard"
+  },
+  {
+   "from": "gro-sr",
+   "label": "verify-before-promote",
+   "to": "gro-jr",
+   "type": "guard"
+  }
+ ],
+ "nodes": [
+  {
+   "dept": "global",
+   "icon": "crown",
+   "id": "global-main",
+   "occupant": "893a290b",
+   "role": "interaction + routing \u00b7 report-only",
+   "seat": "Global Main",
+   "status": "running",
+   "model": null,
+   "cwd": null,
+   "thinking": null,
+   "lastActivity": null,
+   "lastOccupant": {
+    "id": "893a290b",
+    "closedAt": null,
+    "reason": "roster claims running, unobserved live 2026-10-11 \u2014 STALE"
+   }
+  },
+  {
+   "dept": "global",
+   "icon": "crown",
+   "id": "ceo",
+   "occupant": null,
+   "role": "dispatch owner",
+   "seat": "CEO",
+   "status": "vacant",
+   "model": null,
+   "cwd": null,
+   "thinking": null,
+   "lastActivity": null,
+   "lastOccupant": null
+  },
+  {
+   "dept": "global",
+   "icon": "briefcase",
+   "id": "cto",
+   "occupant": null,
+   "role": "advisor \u00b7 never dispatches",
+   "seat": "CTO",
+   "status": "vacant",
+   "model": null,
+   "cwd": null,
+   "thinking": null,
+   "lastActivity": null,
+   "lastOccupant": null
+  },
+  {
+   "dept": "global",
+   "icon": "shield",
+   "id": "sec",
+   "occupant": null,
+   "role": "survey + gates",
+   "seat": "Security",
+   "status": "vacant",
+   "model": null,
+   "cwd": null,
+   "thinking": null,
+   "lastActivity": null,
+   "lastOccupant": null
+  },
+  {
+   "dept": "global",
+   "icon": "book",
+   "id": "lib",
+   "occupant": null,
+   "role": "boards + registry",
+   "seat": "Librarian",
+   "status": "vacant",
+   "model": null,
+   "cwd": null,
+   "thinking": null,
+   "lastActivity": null,
+   "lastOccupant": null
+  },
+  {
+   "dept": "ops",
+   "icon": "gear",
+   "id": "qg",
+   "occupant": null,
+   "role": "gates",
+   "seat": "Quality Global",
+   "status": "vacant",
+   "model": null,
+   "cwd": null,
+   "thinking": null,
+   "lastActivity": null,
+   "lastOccupant": null
+  },
+  {
+   "dept": "ops",
+   "icon": "vault",
+   "id": "ops",
+   "occupant": null,
+   "role": "vaults + approvals + schedules",
+   "seat": "Ops",
+   "status": "vacant",
+   "model": null,
+   "cwd": null,
+   "thinking": null,
+   "lastActivity": null,
+   "lastOccupant": null
+  },
+  {
+   "dept": "insight",
+   "icon": "eye",
+   "id": "ins-sr",
+   "occupant": null,
+   "role": "senior \u00b7 plan guard",
+   "seat": "Insight Sr",
+   "status": "vacant",
+   "model": null,
+   "cwd": null,
+   "thinking": null,
+   "lastActivity": null,
+   "lastOccupant": null
+  },
+  {
+   "dept": "insight",
+   "icon": "eye",
+   "id": "ins-jr",
+   "occupant": null,
+   "role": "junior \u00b7 build exec",
+   "seat": "Insight Jr",
+   "status": "vacant",
+   "model": null,
+   "cwd": null,
+   "thinking": null,
+   "lastActivity": null,
+   "lastOccupant": null
+  },
+  {
+   "dept": "forge",
+   "icon": "hammer",
+   "id": "for-sr",
+   "occupant": "515bc4c3",
+   "role": "senior \u00b7 plan guard",
+   "seat": "Forge Sr",
+   "status": "vacant",
+   "model": null,
+   "cwd": null,
+   "thinking": null,
+   "lastActivity": null,
+   "lastOccupant": {
+    "id": "515bc4c3",
+    "closedAt": "2026-10-08",
+    "reason": "closed, M1 ruling open"
+   }
+  },
+  {
+   "dept": "forge",
+   "icon": "hammer",
+   "id": "for-jr",
+   "occupant": "a72f07d4",
+   "role": "junior \u00b7 build exec",
+   "seat": "Forge Jr",
+   "status": "vacant",
+   "model": null,
+   "cwd": null,
+   "thinking": null,
+   "lastActivity": null,
+   "lastOccupant": {
+    "id": "a72f07d4",
+    "closedAt": "2026-10-08",
+    "reason": "closed, M1 ruling open"
+   }
+  },
+  {
+   "dept": "studio",
+   "icon": "palette",
+   "id": "stu-sr",
+   "occupant": "4e5d9d60",
+   "role": "senior \u00b7 plan guard",
+   "seat": "Studio Sr",
+   "status": "vacant",
+   "model": null,
+   "cwd": null,
+   "thinking": null,
+   "lastActivity": null,
+   "lastOccupant": {
+    "id": "4e5d9d60",
+    "closedAt": "2026-10-08",
+    "reason": "closed"
+   }
+  },
+  {
+   "dept": "studio",
+   "icon": "palette",
+   "id": "stu-jr",
+   "occupant": "453b1719",
+   "role": "junior \u00b7 build exec",
+   "seat": "Studio Jr",
+   "status": "vacant",
+   "model": null,
+   "cwd": null,
+   "thinking": null,
+   "lastActivity": null,
+   "lastOccupant": {
+    "id": "453b1719",
+    "closedAt": "2026-10-08",
+    "reason": "closed"
+   }
+  },
+  {
+   "dept": "atelier",
+   "icon": "brush",
+   "id": "ate-sr",
+   "occupant": null,
+   "role": "senior \u00b7 plan guard",
+   "seat": "Atelier Sr",
+   "status": "vacant",
+   "model": null,
+   "cwd": null,
+   "thinking": null,
+   "lastActivity": null,
+   "lastOccupant": null
+  },
+  {
+   "dept": "atelier",
+   "icon": "brush",
+   "id": "ate-jr",
+   "occupant": null,
+   "role": "junior \u00b7 build exec",
+   "seat": "Atelier Jr",
+   "status": "vacant",
+   "model": null,
+   "cwd": null,
+   "thinking": null,
+   "lastActivity": null,
+   "lastOccupant": null
+  },
+  {
+   "dept": "growth",
+   "icon": "chart",
+   "id": "gro-sr",
+   "occupant": null,
+   "role": "senior \u00b7 plan guard",
+   "seat": "Growth Sr",
+   "status": "vacant",
+   "model": null,
+   "cwd": null,
+   "thinking": null,
+   "lastActivity": null,
+   "lastOccupant": null
+  },
+  {
+   "dept": "growth",
+   "icon": "chart",
+   "id": "gro-jr",
+   "occupant": null,
+   "role": "junior \u00b7 build exec",
+   "seat": "Growth Jr",
+   "status": "vacant",
+   "model": null,
+   "cwd": null,
+   "thinking": null,
+   "lastActivity": null,
+   "lastOccupant": null
+  },
+  {
+   "dept": "plugin",
+   "icon": "plug",
+   "id": "plug-owner",
+   "occupant": null,
+   "role": "sub-department \u00b7 PROPOSED",
+   "seat": "Plugin Owner",
+   "status": "proposed",
+   "model": null,
+   "cwd": null,
+   "thinking": null,
+   "lastActivity": null,
+   "lastOccupant": null
+  },
+  {
+   "dept": "plugin",
+   "icon": "plug",
+   "id": "plug-builder",
+   "occupant": null,
+   "role": "builder seat \u00b7 PROPOSED",
+   "seat": "Plugin Builder",
+   "status": "proposed",
+   "model": null,
+   "cwd": null,
+   "thinking": null,
+   "lastActivity": null,
+   "lastOccupant": null
+  }
+ ],
+ "views": {
+  "full": [
+   "tree",
+   "swimlanes"
+  ],
+  "tree": {
+   "option": 1,
+   "use": "default hierarchy (Global \u2192 Dept Senior \u2192 Junior), amber Sr\u2192Jr guard edges, dashed proposed box. Screenshot language."
+  },
+  "swimlanes": {
+   "option": 3,
+   "use": "one lane per edge type: dispatch green, guard amber, proposed blue. Protocol rules become the layout."
+  },
+  "compressed": {
+   "option": 2,
+   "of": "swimlanes",
+   "use": "each swimlane collapses to one compact row (lane label + seat chips + status dots). Trigger: narrow viewport, user toggle, or drill-down closed. Guard arrows reappear on expand/drill-down.",
+   "rules": [
+    "collapse per swimlane independently",
+    "row order mirrors full order",
+    "status dots always visible, labels may truncate",
+    "expanding a row restores its full swimlane"
+   ]
+  }
+ },
+ "edgeEvidence": {
+  "dispatch": "e015c612-6ff7-440e-8fb4-f6056bc8804a :: plugin-lane-graph workspace-panel user-GO (lane.log 2026-10-11T06:39:58Z)",
+  "guard": "verify-before-promote Senior\u2192Junior per lane (Forge/Studio/Insight/Atelier/Growth Sr\u2192Jr pairs in edges)",
+  "note": "dispatch UUID + timestamp label required on every DISPATCH edge (\u00a72)"
+ },
+ "rules": {
+  "oneOccupantPerSeat": true,
+  "spawnRequiresVacantOrOverride": true,
+  "floatersTray": "agents outside seats render separately with dispatch-UUID attribution, auto-flag after 24h",
+  "unpairedJuniorIsViolation": true,
+  "vacantShows": [
+   "lastOccupant",
+   "closeTime",
+   "reason"
+  ]
+ }
+}
