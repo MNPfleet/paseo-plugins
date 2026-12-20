@@ -1,3 +1,10 @@
+> **This is a prototype / template, not a product feature.** It is meant to be kept installed and ready: when a feature needs "an embedded page that feeds structured input into an agent chat", start from here and customize:
+> - `client/frame-html.ts` - the embedded page itself,
+> - `shared/bridge.ts` (and `bridge-core.ts`) - the message schema between page and plugin,
+> - `client/csp.ts` - what the page may load,
+> - the composer controls / footer / panel in `client/`.
+> Nothing here auto-sends: the human always presses Send.
+
 # AgentChat + HtmlFrame plugin
 
 A Paseo plugin that puts a live agent conversation and a structured input device in one screen. The HtmlFrame checklist posts a bounded JSON message to the plugin; the plugin validates it, normalizes it through a daemon RPC, and inserts the result into the embedded AgentChat composer. **The human presses Send.** Nothing in this plugin sends a prompt to the agent.
@@ -59,6 +66,19 @@ Installation and trust are per daemon, not global:
 5. **Reset counters** clears the client counters; **Refresh daemon stats** reads aggregate RPC counters. Both display counts only.
 
 If the app predates `AgentChat`, use **Open agent** instead. If it predates `HtmlFrame`, the screen explains that an update is needed.
+
+## Modern surfaces
+
+The plugin also registers the following on Paseo 0.21.2+ clients:
+
+- **Settings screen** (Settings → Plugins → cog): toggle the bridge status panel and set a default agent id, saved per host.
+- **Composer controls**: "Insert checklist" and "Needs review" controls in every agent, draft, and new-workspace composer. Review is saved to the agent's metadata.
+- **Chat footer**: a per-agent row at the bottom of each running agent's chat showing the last structured-input insertion; press it to open that agent's chat screen.
+- **Workspace panel**: a "Structured input" workspace tab that inserts a starter checklist into the focused agent's composer by reference.
+- **Actions and keybindings**: `Mod+Shift+S` opens the structured input screen; `Mod+Shift+C` inserts a checklist into the focused agent's composer. Both are also Command Center rows and can be re-bound in Settings → Shortcuts.
+- **Timeline**: each insertion appends a daemon-pushed plugin row to the agent's timeline, rendered as a "Structured input inserted" chip.
+
+These surfaces are additive: the frame-to-composer bridge and its safety limits are unchanged.
 
 ## Safety and limits
 
