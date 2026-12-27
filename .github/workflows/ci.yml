@@ -34,7 +34,6 @@ jobs:
           - tunnel-command-center
           - agent-relay-fleet
           - autonomous-workspace-swarm
-          - plugin-ui-framework
           - agentchat-htmlframe
           - advisor-suggestions
           - paseo-taskwarrior-dashboard

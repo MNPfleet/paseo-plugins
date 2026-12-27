@@ -22,16 +22,7 @@ updates:
         update-types: ["minor", "patch"]
   - package-ecosystem: npm
     directory: /autonomous-workspace-swarm
-    schedule: { interval: monthly, day: 1 }
-    open-pull-requests-limit: 5
-    labels: ["dependencies"]
-    groups:
-      minor-patch:
-        patterns: ["*"]
-        update-types: ["minor", "patch"]
-  - package-ecosystem: npm
-    directory: /plugin-ui-framework
-    schedule: { interval: monthly, day: 1 }
+    schedule: { interval: monthly }
     open-pull-requests-limit: 5
     labels: ["dependencies"]
     groups:
@@ -40,7 +31,7 @@ updates:
         update-types: ["minor", "patch"]
   - package-ecosystem: npm
     directory: /agentchat-htmlframe
-    schedule: { interval: monthly, day: 1 }
+    schedule: { interval: monthly }
     open-pull-requests-limit: 5
     labels: ["dependencies"]
     groups:
@@ -49,161 +40,161 @@ updates:
         update-types: ["minor", "patch"]
   - package-ecosystem: npm
     directory: /advisor-suggestions
-    schedule: { interval: monthly, day: 1 }
+    schedule: { interval: monthly }
     open-pull-requests-limit: 5
     labels: ["dependencies"]
     groups:
       minor-patch: { patterns: ["*"], update-types: ["minor", "patch"] }
   - package-ecosystem: npm
     directory: /paseo-taskwarrior-dashboard
-    schedule: { interval: monthly, day: 1 }
+    schedule: { interval: monthly }
     open-pull-requests-limit: 5
     labels: ["dependencies"]
     groups:
       minor-patch: { patterns: ["*"], update-types: ["minor", "patch"] }
   - package-ecosystem: npm
     directory: /shared-browser
-    schedule: { interval: monthly, day: 1 }
+    schedule: { interval: monthly }
     open-pull-requests-limit: 5
     labels: ["dependencies"]
     groups:
       minor-patch: { patterns: ["*"], update-types: ["minor", "patch"] }
   - package-ecosystem: npm
     directory: /paseo-agent-manager
-    schedule: { interval: monthly, day: 1 }
+    schedule: { interval: monthly }
     open-pull-requests-limit: 5
     labels: ["dependencies"]
     groups:
       minor-patch: { patterns: ["*"], update-types: ["minor", "patch"] }
   - package-ecosystem: npm
     directory: /model-gate
-    schedule: { interval: monthly, day: 1 }
+    schedule: { interval: monthly }
     open-pull-requests-limit: 5
     labels: ["dependencies"]
     groups:
       minor-patch: { patterns: ["*"], update-types: ["minor", "patch"] }
   - package-ecosystem: npm
     directory: /dev-ports
-    schedule: { interval: monthly, day: 1 }
+    schedule: { interval: monthly }
     open-pull-requests-limit: 5
     labels: ["dependencies"]
     groups:
       minor-patch: { patterns: ["*"], update-types: ["minor", "patch"] }
   - package-ecosystem: npm
     directory: /playbook
-    schedule: { interval: monthly, day: 1 }
+    schedule: { interval: monthly }
     open-pull-requests-limit: 5
     labels: ["dependencies"]
     groups:
       minor-patch: { patterns: ["*"], update-types: ["minor", "patch"] }
   - package-ecosystem: npm
     directory: /quality-gate
-    schedule: { interval: monthly, day: 1 }
+    schedule: { interval: monthly }
     open-pull-requests-limit: 5
     labels: ["dependencies"]
     groups:
       minor-patch: { patterns: ["*"], update-types: ["minor", "patch"] }
   - package-ecosystem: npm
     directory: /workspace-companion
-    schedule: { interval: monthly, day: 1 }
+    schedule: { interval: monthly }
     open-pull-requests-limit: 5
     labels: ["dependencies"]
     groups:
       minor-patch: { patterns: ["*"], update-types: ["minor", "patch"] }
   - package-ecosystem: npm
     directory: /linear
-    schedule: { interval: monthly, day: 1 }
+    schedule: { interval: monthly }
     open-pull-requests-limit: 5
     labels: ["dependencies"]
     groups:
       minor-patch: { patterns: ["*"], update-types: ["minor", "patch"] }
   - package-ecosystem: npm
     directory: /paperclip-paseo-plugin
-    schedule: { interval: monthly, day: 1 }
+    schedule: { interval: monthly }
     open-pull-requests-limit: 5
     labels: ["dependencies"]
     groups:
       minor-patch: { patterns: ["*"], update-types: ["minor", "patch"] }
   - package-ecosystem: npm
     directory: /paseo-paperclip-mobile
-    schedule: { interval: monthly, day: 1 }
+    schedule: { interval: monthly }
     open-pull-requests-limit: 5
     labels: ["dependencies"]
     groups:
       minor-patch: { patterns: ["*"], update-types: ["minor", "patch"] }
   - package-ecosystem: npm
     directory: /paseo-paperclip-encrypted-link
-    schedule: { interval: monthly, day: 1 }
+    schedule: { interval: monthly }
     open-pull-requests-limit: 5
     labels: ["dependencies"]
     groups:
       minor-patch: { patterns: ["*"], update-types: ["minor", "patch"] }
   - package-ecosystem: npm
     directory: /paseo-dashboard
-    schedule: { interval: monthly, day: 1 }
+    schedule: { interval: monthly }
     open-pull-requests-limit: 5
     labels: ["dependencies"]
     groups:
       minor-patch: { patterns: ["*"], update-types: ["minor", "patch"] }
   - package-ecosystem: npm
     directory: /paseo-git-status
-    schedule: { interval: monthly, day: 1 }
+    schedule: { interval: monthly }
     open-pull-requests-limit: 5
     labels: ["dependencies"]
     groups:
       minor-patch: { patterns: ["*"], update-types: ["minor", "patch"] }
   - package-ecosystem: npm
     directory: /paseo-opencode-rate-limit
-    schedule: { interval: monthly, day: 1 }
+    schedule: { interval: monthly }
     open-pull-requests-limit: 5
     labels: ["dependencies"]
     groups:
       minor-patch: { patterns: ["*"], update-types: ["minor", "patch"] }
   - package-ecosystem: npm
     directory: /paseo-quick-notes
-    schedule: { interval: monthly, day: 1 }
+    schedule: { interval: monthly }
     open-pull-requests-limit: 5
     labels: ["dependencies"]
     groups:
       minor-patch: { patterns: ["*"], update-types: ["minor", "patch"] }
   - package-ecosystem: npm
     directory: /paseo-task-inbox
-    schedule: { interval: monthly, day: 1 }
+    schedule: { interval: monthly }
     open-pull-requests-limit: 5
     labels: ["dependencies"]
     groups:
       minor-patch: { patterns: ["*"], update-types: ["minor", "patch"] }
   - package-ecosystem: npm
     directory: /session-restore
-    schedule: { interval: monthly, day: 1 }
+    schedule: { interval: monthly }
     open-pull-requests-limit: 5
     labels: ["dependencies"]
     groups:
       minor-patch: { patterns: ["*"], update-types: ["minor", "patch"] }
   - package-ecosystem: npm
     directory: /inbox
-    schedule: { interval: monthly, day: 1 }
+    schedule: { interval: monthly }
     open-pull-requests-limit: 5
     labels: ["dependencies"]
     groups:
       minor-patch: { patterns: ["*"], update-types: ["minor", "patch"] }
   - package-ecosystem: npm
     directory: /paseo-opencode-designs
-    schedule: { interval: monthly, day: 1 }
+    schedule: { interval: monthly }
     open-pull-requests-limit: 5
     labels: ["dependencies"]
     groups:
       minor-patch: { patterns: ["*"], update-types: ["minor", "patch"] }
   - package-ecosystem: npm
     directory: /paseo-wg
-    schedule: { interval: monthly, day: 1 }
+    schedule: { interval: monthly }
     open-pull-requests-limit: 5
     labels: ["dependencies"]
     groups:
       minor-patch: { patterns: ["*"], update-types: ["minor", "patch"] }
   - package-ecosystem: github-actions
     directory: /
-    schedule: { interval: monthly, day: 1 }
+    schedule: { interval: monthly }
     open-pull-requests-limit: 5
     labels: ["dependencies"]
     groups:
