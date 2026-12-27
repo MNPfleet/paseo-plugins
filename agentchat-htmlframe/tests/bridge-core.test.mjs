@@ -236,8 +236,8 @@ test("frame document honors the safety contract", () => {
   }
 });
 
-test("manifest requires Paseo 0.20.0 or newer", () => {
+test("manifest requires Paseo 0.21.2 or newer", () => {
   const manifest = JSON.parse(readFileSync(new URL("../paseo-plugin.json", import.meta.url), "utf8"));
   assert.equal(manifest.id, "agentchat-htmlframe");
-  assert.equal(manifest.requirements.paseo, ">=0.20.0");
+  assert.equal(manifest.requirements.paseo, ">=0.21.2");
 });
